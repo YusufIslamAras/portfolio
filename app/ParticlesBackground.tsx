@@ -21,7 +21,7 @@ const ParticlesBackground = () => {
             value: "transparent", // Arka plan rengini ana sayfadan alacak
           },
         },
-        fpsLimit: 120,
+        fpsLimit: 60,
         interactivity: {
           events: {
             onClick: {

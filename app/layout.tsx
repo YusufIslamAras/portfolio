@@ -15,14 +15,24 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Yusuf İslam Aras | Full-Stack Developer",
   description: "Modern web çözümleri ve mobil uygulama geliştirme portfolyosu.",
+  openGraph: {
+    title: "Yusuf İslam Aras | Full-Stack Developer",
+    description: "Modern web çözümleri ve mobil uygulama geliştirme portfolyosu.",
+    type: "website",
+    locale: "tr_TR",
+  },
+  twitter: {
+    card: "summary_large_image",
+  },
 };
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="tr">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >

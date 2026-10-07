@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  FaGithub, FaLinkedin, FaEnvelope, FaCode, FaLaptopCode,
+  FaGithub, FaLinkedin, FaEnvelope, FaLaptopCode,
   FaRocket, FaDownload, FaGraduationCap, FaBriefcase,
   FaMapMarkerAlt, FaBuilding, FaDatabase, FaShoppingCart, FaServer,
   FaExternalLinkAlt, FaTimes, FaCheckCircle, FaSearch
@@ -17,7 +18,7 @@ const projectsData = [
     title: "Nededine (nededine.com)",
     desc: "Gündem, siyaset, ekonomi, spor, teknoloji, oyun ve magazin kategorilerinde canlı haber akışı sunan haber & eğlence platformu. Günlük öne çıkanlar karuseli, topluluk reaksiyonlarıyla öne çıkan içerikler ve gerçek zamanlı oylama (Tarafını Seç) modülünü baştan sona geliştirdim.",
     tech: ["Next.js", "React", "Supabase", "Tailwind CSS"],
-    img: "nededine.png",
+    img: "/nededine.webp",
     link: "https://nededine.com",
     features: [
       "Günlük öne çıkanlar karuseli ve son dakika akışı",
@@ -38,7 +39,7 @@ const projectsData = [
     title: "Söz Gemisi (sozgemisi.com)",
     desc: "Büyük ölçekli edebiyat ve etkileşim platformu. Divan, Kamara ve Dürbün modüllerinden oluşuyor. 'Miço'dan 'Sadrazam'a uzanan gelişmiş puan/rütbe sistemi ve 'Korsan Maskesi' algoritması ile anonimleşme özellikleri uçtan uca kodlandı.",
     tech: ["Next.js", "Tailwind CSS", "Supabase", "Framer Motion"],
-    img: "sozgemisi.png",
+    img: "/sozgemisi.webp",
     link: "https://sozgemisi.com",
     features: [
       "Divan, Kamara ve Dürbün modülleriyle çok katmanlı tartışma deneyimi",
@@ -59,7 +60,7 @@ const projectsData = [
     title: "Halı Saha Rezervasyon Sistemi",
     desc: "Kullanıcıların gerçek zamanlı online randevu oluşturabildiği, saha yöneticilerinin ise saatleri, ödemeleri ve müşteri kayıtlarını yönetebildiği bulut tabanlı dinamik SaaS çözümü.",
     tech: ["Next.js", "Supabase", "Prisma"],
-    img: "halisaha.png",
+    img: "/halisaha.webp",
     link: "https://halisahaburda.com",
     features: [
       "Gerçek zamanlı saha/saat müsaitlik takvimi",
@@ -80,7 +81,8 @@ const projectsData = [
     title: "Gelirler ve Giderler",
     desc: "Kart bazlı bakiye takibi, aylık gelir/gider özeti, borç ve düzenli işlem yönetimi sunan kişisel finans uygulaması. Yapay zekâ destekli 'Akıllı Asistan' harcama analizi ve premium fiş/makbuz OCR okuma özelliğiyle zenginleştirildi.",
     tech: ["Expo (React Native)", "Next.js", "TypeScript"],
-    img: "gelirlervegiderler.jpeg",
+    img: "/gelirlervegiderler.webp",
+    portrait: true,
     link: undefined,
     features: [
       "Kart bazlı bakiye ve aylık gelir/gider özeti",
@@ -101,7 +103,7 @@ const projectsData = [
     title: "Gelişmiş E-Ticaret Altyapıları",
     desc: "B2B/B2C iş modellerine uygun, yüksek trafik kaldırabilen e-ticaret platformları. Dinamik sepet algoritması, güvenli ödeme (Payment Gateway) entegrasyonu, SEO uyumlu mimari ve detaylı stok/sipariş takibi sunan kapsamlı admin paneli.",
     tech: ["ASP.NET Core", "React", "SQL Server", "REST API"],
-    img: "eticaret.png",
+    img: "/eticaret.webp",
     link: undefined,
     features: [
       "Dinamik sepet ve stok/sipariş yönetimi",
@@ -122,7 +124,7 @@ const projectsData = [
     title: "Şahin Lojistik Bilişim Ağı",
     desc: "Kurumsal bir lojistik operasyonunun dijital kanadı. Filo yönetimi ve veri akışını optimize eden, modern arayüze sahip, güvenlik odaklı kurumsal web çözümü.",
     tech: ["ASP.NET Web API", "C#", "Bootstrap"],
-    img: "sahin-ss.png",
+    img: "/sahin-ss.webp",
     link: undefined,
     features: [
       "Filo yönetimi ve operasyon veri akışı optimizasyonu",
@@ -143,7 +145,7 @@ const projectsData = [
     title: "Yıldız Tekstil Kurumsal Portalı",
     desc: "Geniş çaplı üretim yapan tekstil firması için kurumsal kimlik inşası, web arayüzü geliştirmesi ve UI/UX optimizasyon süreçlerinin yürütülmesi.",
     tech: ["React", "Custom CSS", "SEO"],
-    img: "yildiz.png",
+    img: "/yildiz.webp",
     link: undefined,
     features: [
       "Kurumsal kimlik ve marka dili inşası",
@@ -164,7 +166,7 @@ const projectsData = [
     title: "İnteraktif Konsept Tasarımlar",
     desc: "Özel günlere ve kişilere yönelik (örn: elif-dogumgunu-gazete), yüksek animasyonlu, akıcı UI/UX konsept çalışmaları ve niş web deneyimleri.",
     tech: ["React", "Framer Motion", "GitHub Pages"],
-    img: "konsept.png",
+    img: "/konsept.webp",
     link: undefined,
     features: [
       "Kişiye özel, yüksek animasyonlu deneyimler",
@@ -204,9 +206,9 @@ export default function Home() {
 
       {/* --- NAVBAR --- */}
       <nav className="fixed top-0 w-full p-6 flex justify-between items-center z-50 backdrop-blur-xl bg-slate-950/80 border-b border-white/10">
-        <h1 className="text-2xl md:text-3xl font-extrabold bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 bg-clip-text text-transparent tracking-tighter">
+        <a href="#" className="text-2xl md:text-3xl font-extrabold bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 bg-clip-text text-transparent tracking-tighter">
           YUSUF<span className="text-white">.DEV</span>
-        </h1>
+        </a>
         <div className="flex gap-4 md:gap-6 text-sm md:text-base font-medium">
           <a href="#about" className="hover:text-cyan-400 transition hidden md:block">Hakkımda</a>
           <a href="#projects" className="hover:text-cyan-400 transition">Projeler</a>
@@ -225,7 +227,7 @@ export default function Home() {
           transition={{ type: "spring", stiffness: 260, damping: 20 }}
           className="relative w-40 h-40 md:w-56 md:h-56 mx-auto mb-8 rounded-full overflow-hidden border-4 border-cyan-500/50 shadow-[0_0_60px_rgba(6,182,212,0.6)] z-10"
         >
-          <img src="/fotografim.jpg" alt="Yusuf İslam Aras" className="w-full h-full object-cover" />
+          <Image src="/fotografim.webp" alt="Yusuf İslam Aras" fill priority sizes="(min-width: 768px) 224px, 160px" className="object-cover" />
         </motion.div>
 
         <motion.div
@@ -301,7 +303,7 @@ export default function Home() {
                     <p>
                         Kapsamlı <strong className="text-cyan-400 font-medium">E-Ticaret sistemlerinden</strong>, özel <strong className="text-cyan-400 font-medium">SaaS çözümlerine</strong> kadar geniş bir yelpazede görev aldım. Projelerde sadece arayüzü kodlamakla kalmıyor; <strong className="text-white">C#, ASP.NET Core, SQL</strong> üçgeninde veritabanı optimizasyonunu kurguluyor, <strong className="text-white">React ve Next.js</strong> ile kullanıcıya kusursuz bir deneyim sunuyorum. Sunucu yönetiminden canlıya almaya kadar sürecin her anında kontrol bende.
                     </p>
-                    <div className="pt-6 flex items-center gap-3 text-base text-cyan-500 font-mono font-bold bg-cyan-950/30 w-max px-4 py-2 rounded-lg border border-cyan-500/20">
+                    <div className="pt-6 flex items-center gap-3 text-base text-cyan-500 font-mono font-bold bg-cyan-950/30 w-fit max-w-full px-4 py-2 rounded-lg border border-cyan-500/20">
                         <FaMapMarkerAlt className="text-xl"/> Bursa, Türkiye | Remote & Hibrit
                     </div>
                 </div>
@@ -373,19 +375,19 @@ export default function Home() {
               <span className="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">Teknoloji Cephaneliği</span>
           </h2>
           <div className="flex flex-wrap justify-center gap-10 md:gap-20">
-            <motion.div whileHover={{scale: 1.15, color: "#22d3ee"}} className="flex flex-col items-center gap-5 text-slate-400 transition cursor-pointer p-6 bg-slate-900/50 rounded-2xl border border-white/5 w-40">
+            <motion.div whileHover={{scale: 1.15, color: "#22d3ee"}} className="flex flex-col items-center gap-5 text-slate-400 transition p-6 bg-slate-900/50 rounded-2xl border border-white/5 w-40">
                 <FaServer className="text-5xl md:text-6xl" /> <span className="text-lg font-bold">.NET / C#</span>
             </motion.div>
-            <motion.div whileHover={{scale: 1.15, color: "#22d3ee"}} className="flex flex-col items-center gap-5 text-slate-400 transition cursor-pointer p-6 bg-slate-900/50 rounded-2xl border border-white/5 w-40">
+            <motion.div whileHover={{scale: 1.15, color: "#22d3ee"}} className="flex flex-col items-center gap-5 text-slate-400 transition p-6 bg-slate-900/50 rounded-2xl border border-white/5 w-40">
                 <FaLaptopCode className="text-5xl md:text-6xl" /> <span className="text-lg font-bold">React / Next.js</span>
             </motion.div>
-            <motion.div whileHover={{scale: 1.15, color: "#22d3ee"}} className="flex flex-col items-center gap-5 text-slate-400 transition cursor-pointer p-6 bg-slate-900/50 rounded-2xl border border-white/5 w-40">
+            <motion.div whileHover={{scale: 1.15, color: "#22d3ee"}} className="flex flex-col items-center gap-5 text-slate-400 transition p-6 bg-slate-900/50 rounded-2xl border border-white/5 w-40">
                 <FaShoppingCart className="text-5xl md:text-6xl" /> <span className="text-lg font-bold">E-Commerce</span>
             </motion.div>
-            <motion.div whileHover={{scale: 1.15, color: "#22d3ee"}} className="flex flex-col items-center gap-5 text-slate-400 transition cursor-pointer p-6 bg-slate-900/50 rounded-2xl border border-white/5 w-40">
+            <motion.div whileHover={{scale: 1.15, color: "#22d3ee"}} className="flex flex-col items-center gap-5 text-slate-400 transition p-6 bg-slate-900/50 rounded-2xl border border-white/5 w-40">
                 <FaDatabase className="text-5xl md:text-6xl" /> <span className="text-lg font-bold">SQL / Supabase</span>
             </motion.div>
-            <motion.div whileHover={{scale: 1.15, color: "#22d3ee"}} className="flex flex-col items-center gap-5 text-slate-400 transition cursor-pointer p-6 bg-slate-900/50 rounded-2xl border border-white/5 w-40">
+            <motion.div whileHover={{scale: 1.15, color: "#22d3ee"}} className="flex flex-col items-center gap-5 text-slate-400 transition p-6 bg-slate-900/50 rounded-2xl border border-white/5 w-40">
                 <FaRocket className="text-5xl md:text-6xl" /> <span className="text-lg font-bold">Tailwind CSS</span>
             </motion.div>
           </div>
@@ -403,16 +405,35 @@ export default function Home() {
           {projectsData.map((project) => (
             <motion.div
               key={project.id}
+              role="button"
+              tabIndex={0}
+              aria-label={`${project.title} detaylarını gör`}
               onClick={() => setSelectedProject(project)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  setSelectedProject(project);
+                }
+              }}
               whileHover={{ y: -12, scale: 1.02 }}
-              className={`bg-slate-900/80 backdrop-blur-md border border-white/10 rounded-2xl overflow-hidden transition-all duration-300 group cursor-pointer ${project.hoverBorder} ${project.shadow} flex flex-col`}
+              className={`bg-slate-900/80 backdrop-blur-md border border-white/10 rounded-2xl overflow-hidden transition-all duration-300 group cursor-pointer focus-visible:outline-2 focus-visible:outline-cyan-400 ${project.hoverBorder} ${project.shadow} flex flex-col`}
             >
               <div className="h-60 w-full overflow-hidden relative">
                  <div className={`absolute inset-0 ${project.overlayColor} group-hover:bg-transparent transition-all duration-500 z-10`}></div>
                  <div className="absolute inset-0 bg-slate-950/70 opacity-0 group-hover:opacity-100 transition-all duration-300 z-20 flex items-center justify-center gap-2 text-white font-bold tracking-wide">
                     <FaSearch /> Detayları Gör
                  </div>
-                 <img src={project.img} alt={project.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 group-hover:rotate-1" />
+                 {project.portrait ? (
+                   <>
+                     {/* Dikey (mobil) ekran görüntüsü: kırpmadan, bulanık arka plan üzerinde */}
+                     <Image src={project.img} alt="" aria-hidden fill sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" className="object-cover scale-125 blur-2xl opacity-60" />
+                     <div className="absolute inset-0 flex items-center justify-center py-3">
+                       <Image src={project.img} alt={project.title} width={921} height={2048} sizes="120px" className="h-full w-auto rounded-xl border border-white/20 shadow-2xl transition-transform duration-700 group-hover:scale-105" />
+                     </div>
+                   </>
+                 ) : (
+                   <Image src={project.img} alt={project.title} fill sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-110 group-hover:rotate-1" />
+                 )}
               </div>
               <div className="p-8 flex-1 flex flex-col">
                 <h3 className={`text-2xl font-bold mb-4 transition ${project.titleHover}`}>
@@ -450,20 +471,33 @@ export default function Home() {
               exit={{ opacity: 0, scale: 0.92, y: 20 }}
               transition={{ type: "spring", stiffness: 300, damping: 28 }}
               onClick={(e) => e.stopPropagation()}
+              role="dialog"
+              aria-modal="true"
+              aria-label={selectedProject.title}
               className="bg-slate-900 border border-white/10 rounded-3xl overflow-hidden max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative"
             >
               <button
                 onClick={() => setSelectedProject(null)}
                 aria-label="Kapat"
+                autoFocus
                 className="absolute top-4 right-4 z-30 w-10 h-10 rounded-full bg-slate-950/70 hover:bg-slate-950 border border-white/10 flex items-center justify-center text-white transition"
               >
                 <FaTimes />
               </button>
 
-              <div className="h-64 md:h-80 w-full overflow-hidden relative">
-                <div className={`absolute inset-0 ${selectedProject.overlayColor} z-10`}></div>
-                <img src={selectedProject.img} alt={selectedProject.title} className="w-full h-full object-cover" />
-              </div>
+              {selectedProject.portrait ? (
+                <div className="h-[28rem] md:h-[34rem] w-full overflow-hidden relative">
+                  <Image src={selectedProject.img} alt="" aria-hidden fill sizes="(min-width: 768px) 768px, 100vw" className="object-cover scale-125 blur-2xl opacity-60" />
+                  <div className="absolute inset-0 flex items-center justify-center py-6">
+                    <Image src={selectedProject.img} alt={selectedProject.title} width={921} height={2048} sizes="260px" className="h-full w-auto rounded-2xl border border-white/20 shadow-2xl" />
+                  </div>
+                </div>
+              ) : (
+                <div className="h-64 md:h-80 w-full overflow-hidden relative">
+                  <div className={`absolute inset-0 ${selectedProject.overlayColor} z-10`}></div>
+                  <Image src={selectedProject.img} alt={selectedProject.title} fill sizes="(min-width: 768px) 768px, 100vw" className="object-cover" />
+                </div>
+              )}
 
               <div className="p-8 md:p-10">
                 <h3 className={`text-3xl font-extrabold mb-4 ${selectedProject.accentText}`}>
@@ -520,11 +554,11 @@ export default function Home() {
         <h2 className="text-4xl font-extrabold mb-8 bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">Dijitalde Bir İz Bırakalım.</h2>
         <p className="text-slate-400 mb-10 max-w-xl mx-auto text-lg">Yeni bir projeye mi ihtiyacın var? Fikirlerini güçlü, güvenli ve modern bir koda dönüştürmek için bana ulaşabilirsin.</p>
         <div className="flex justify-center gap-10 text-4xl mb-12">
-            <a href="https://github.com/YusufIslamAras" target="_blank" rel="noopener noreferrer" className="text-slate-500 hover:text-cyan-400 hover:scale-125 transition transform"><FaGithub /></a>
-            <a href="https://www.linkedin.com/in/yusuf-islam-aras/" target="_blank" rel="noopener noreferrer" className="text-slate-500 hover:text-cyan-400 hover:scale-125 transition transform"><FaLinkedin /></a>
-            <a href="mailto:yusufislamaras08@gmail.com" className="text-slate-500 hover:text-cyan-400 hover:scale-125 transition transform"><FaEnvelope /></a>
+            <a href="https://github.com/YusufIslamAras" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="text-slate-500 hover:text-cyan-400 hover:scale-125 transition transform"><FaGithub /></a>
+            <a href="https://www.linkedin.com/in/yusuf-islam-aras/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="text-slate-500 hover:text-cyan-400 hover:scale-125 transition transform"><FaLinkedin /></a>
+            <a href="mailto:yusufislamaras08@gmail.com" aria-label="E-posta gönder" className="text-slate-500 hover:text-cyan-400 hover:scale-125 transition transform"><FaEnvelope /></a>
         </div>
-        <p className="text-slate-600 font-medium">© 2026 Yusuf İslam Aras. Kodlandı & <span className="text-cyan-500">Next.js</span> ile ayağa kaldırıldı.</p>
+        <p className="text-slate-600 font-medium">© {new Date().getFullYear()} Yusuf İslam Aras. Kodlandı & <span className="text-cyan-500">Next.js</span> ile ayağa kaldırıldı.</p>
       </footer>
     </main>
   );
