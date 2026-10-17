@@ -12,7 +12,26 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const siteUrl = "https://yusufislamaras.vercel.app";
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Yusuf İslam Aras",
+  jobTitle: "Full-Stack Yazılım Geliştirici",
+  url: siteUrl,
+  email: "mailto:yusufislamaras08@gmail.com",
+  address: { "@type": "PostalAddress", addressLocality: "Bursa", addressCountry: "TR" },
+  alumniOf: "Bursa Uludağ Üniversitesi",
+  sameAs: [
+    "https://github.com/YusufIslamAras",
+    "https://www.linkedin.com/in/yusuf-islam-aras/",
+  ],
+};
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  alternates: { canonical: "/" },
   title: "Yusuf İslam Aras | Full-Stack Developer",
   description: "Modern web çözümleri ve mobil uygulama geliştirme portfolyosu.",
   openGraph: {
@@ -36,6 +55,10 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
         {children}
       </body>
     </html>
