@@ -5,7 +5,7 @@ import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   FaGithub, FaLinkedin, FaEnvelope,
-  FaDownload, FaGraduationCap, FaBriefcase,
+  FaDownload, FaGraduationCap,
   FaMapMarkerAlt, FaBuilding, FaHome,
   FaExternalLinkAlt, FaTimes, FaCheckCircle, FaSearch
 } from "react-icons/fa";
@@ -136,27 +136,6 @@ const projectsData = [
     accentBorder: "border-orange-500/40"
   },
   {
-    id: 4,
-    title: "Şahin Lojistik Bilişim Ağı",
-    desc: "Kurumsal bir lojistik operasyonunun dijital kanadı. Filo yönetimi ve veri akışını optimize eden, modern arayüze sahip, güvenlik odaklı kurumsal web çözümü.",
-    tech: ["ASP.NET Web API", "C#", "Bootstrap"],
-    img: "/sahin-ss.webp",
-    link: undefined,
-    features: [
-      "Filo yönetimi ve operasyon veri akışı optimizasyonu",
-      "Güvenlik odaklı kurumsal backend mimarisi",
-      "ASP.NET Web API ile RESTful entegrasyonlar",
-      "Modern, kurumsal arayüz tasarımı"
-    ],
-    overlayColor: "bg-blue-500/10",
-    hoverBorder: "hover:border-blue-500",
-    shadow: "hover:shadow-[0_0_30px_rgba(59,130,246,0.3)]",
-    titleHover: "group-hover:text-blue-400",
-    accentText: "text-blue-400",
-    accentBg: "bg-blue-500",
-    accentBorder: "border-blue-500/40"
-  },
-  {
     id: 5,
     title: "Yıldız Tekstil Kurumsal Portalı",
     desc: "Geniş çaplı üretim yapan tekstil firması için kurumsal kimlik inşası, web arayüzü geliştirmesi ve UI/UX optimizasyon süreçlerinin yürütülmesi.",
@@ -268,7 +247,7 @@ export default function Home() {
               Mimariyi İncele
             </a>
             <a 
-              href="/yusuf-islam-aras-cv.pdf?v=2026-10"
+              href="/yusuf-islam-aras-cv.pdf?v=2026-11"
               download="yusuf-islam-aras-cv.pdf"
               className="px-8 py-4 bg-slate-900 border-2 border-slate-700 hover:border-cyan-500 hover:text-cyan-400 hover:shadow-[0_0_20px_rgba(6,182,212,0.3)] rounded-xl font-bold transition transform hover:-translate-y-1 flex items-center gap-3 text-slate-300 text-lg"
             >
@@ -318,7 +297,7 @@ export default function Home() {
                         Merhaba, ben Yusuf. <strong className="text-white font-medium"> Bursa</strong> merkezli çalışan, dijital problemlere mühendislik vizyonuyla yaklaşan bir Full-Stack Geliştiriciyim. <strong className="text-white font-medium">Uludağ Üniversitesi Bilgisayar Programcılığı</strong> eğitimimin üzerine, sektörde sağlam ve sürdürülebilir kod mimarileri üretiyorum.
                     </p>
                     <p>
-                        Şu anda <strong className="text-white font-medium">Tek İşim Gayrimenkul</strong>&apos;de şirketin kendi CRM platformunu sıfırdan geliştiriyor ve IT altyapısını yönetiyorum. Geliştirdiğim CRM bugün Türkiye genelinde <strong className="text-cyan-400 font-medium">114 emlak danışmanı</strong> tarafından her gün kullanılıyor.
+<strong className="text-white font-medium">Tek İşim Gayrimenkul</strong> için sıfırdan geliştirdiğim CRM platformu bugün Türkiye genelinde <strong className="text-cyan-400 font-medium">114 emlak danışmanı</strong> tarafından her gün kullanılıyor; uçtan uca ürün geliştirme ve IT altyapısı yönetimi konusundaki en somut referansım.
                     </p>
                     <p>
                         Kapsamlı <strong className="text-cyan-400 font-medium">E-Ticaret sistemlerinden</strong>, özel <strong className="text-cyan-400 font-medium">SaaS çözümlerine</strong> kadar geniş bir yelpazede görev aldım. Projelerde sadece arayüzü kodlamakla kalmıyor; <strong className="text-white">C#, ASP.NET Core, SQL</strong> üçgeninde veritabanı optimizasyonunu kurguluyor, <strong className="text-white">React ve Next.js</strong> ile kullanıcıya kusursuz bir deneyim sunuyorum. Sunucu yönetiminden canlıya almaya kadar sürecin her anında kontrol bende.
@@ -342,7 +321,7 @@ export default function Home() {
                 <div className="bg-slate-900/60 p-8 rounded-2xl border border-white/5 hover:border-emerald-500/40 hover:bg-slate-900/80 transition-all duration-300 group">
                     <div className="flex flex-col md:flex-row justify-between mb-4">
                         <h3 className="text-2xl font-bold text-white flex items-center gap-3"><FaHome className="text-emerald-400"/> Tek İşim Gayrimenkul</h3>
-                        <span className="text-sm text-emerald-400 font-mono bg-emerald-900/30 border border-emerald-800/50 px-3 py-1 rounded mt-2 md:mt-0 h-max">Temmuz 2026 - Halen</span>
+                        <span className="text-sm text-emerald-400 font-mono bg-emerald-900/30 border border-emerald-800/50 px-3 py-1 rounded mt-2 md:mt-0 h-max">2026 - Halen</span>
                     </div>
                     <h4 className="text-xl text-emerald-100/70 mb-4 font-medium">Bilişim Uzmanı (IT & Yazılım Geliştirme)</h4>
                     <ul className="text-slate-400 list-none space-y-3 text-base md:text-lg">
@@ -359,30 +338,13 @@ export default function Home() {
                 </div>
             </div>
 
-            {/* ŞAHİN LOJİSTİK */}
-            <div className="relative pl-8 md:pl-0">
-                <div className="absolute -left-[9px] md:-left-[51px] top-0 w-8 h-8 bg-cyan-500 rounded-full border-[6px] border-slate-950 shadow-[0_0_20px_rgba(6,182,212,0.8)] flex items-center justify-center"></div>
-                <div className="bg-slate-900/60 p-8 rounded-2xl border border-white/5 hover:border-cyan-500/40 hover:bg-slate-900/80 transition-all duration-300 group">
-                    <div className="flex flex-col md:flex-row justify-between mb-4">
-                        <h3 className="text-2xl font-bold text-white flex items-center gap-3"><FaBriefcase className="text-cyan-400"/> Şahin Lojistik</h3>
-                        <span className="text-sm text-cyan-400 font-mono bg-cyan-900/30 border border-cyan-800/50 px-3 py-1 rounded mt-2 md:mt-0 h-max">2025 (Full Remote)</span>
-                    </div>
-                    <h4 className="text-xl text-cyan-100/70 mb-4 font-medium">Full-Stack Yazılım Geliştirici</h4>
-                    <ul className="text-slate-400 list-none space-y-3 text-base md:text-lg">
-                        <li className="flex gap-2"><span className="text-cyan-500">▹</span> Lojistik operasyonları için kritik veri akışlarını yöneten ASP.NET Web API backend mimarisinin inşası.</li>
-                        <li className="flex gap-2"><span className="text-cyan-500">▹</span> Yüksek hacimli veriler için veritabanı şema tasarımı ve gelişmiş sorgu optimizasyonları.</li>
-                        <li className="flex gap-2"><span className="text-cyan-500">▹</span> Tamamen uzaktan (Remote) çevik yönetim (Agile) ile modüllerin zamanında teslimi.</li>
-                    </ul>
-                </div>
-            </div>
-
             {/* AIF BİLİŞİM */}
             <div className="relative pl-8 md:pl-0">
                 <div className="absolute -left-[9px] md:-left-[51px] top-0 w-8 h-8 bg-blue-500 rounded-full border-[6px] border-slate-950 shadow-[0_0_20px_rgba(59,130,246,0.8)]"></div>
                 <div className="bg-slate-900/60 p-8 rounded-2xl border border-white/5 hover:border-blue-500/40 hover:bg-slate-900/80 transition-all duration-300 group">
                     <div className="flex flex-col md:flex-row justify-between mb-4">
                         <h3 className="text-2xl font-bold text-white flex items-center gap-3"><FaBuilding className="text-blue-400"/> AIF Bilişim ve Danışmanlık</h3>
-                        <span className="text-sm text-blue-400 font-mono bg-blue-900/30 border border-blue-800/50 px-3 py-1 rounded mt-2 md:mt-0 h-max">2024 - 2025</span>
+                        <span className="text-sm text-blue-400 font-mono bg-blue-900/30 border border-blue-800/50 px-3 py-1 rounded mt-2 md:mt-0 h-max">2024 - 2026</span>
                     </div>
                     <h4 className="text-xl text-blue-100/70 mb-4 font-medium">Full-Stack Yazılım Geliştirici</h4>
                     <ul className="text-slate-400 list-none space-y-3 text-base md:text-lg">
