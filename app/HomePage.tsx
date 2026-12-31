@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   FaGithub, FaLinkedin, FaEnvelope,
@@ -14,6 +15,7 @@ import {
   SiExpo, SiSupabase, SiPostgresql, SiTailwindcss
 } from "react-icons/si";
 import ParticlesBackground from "./ParticlesBackground";
+import { content, projectsEn, type Lang } from "./content";
 
 // --- TEKNOLOJİ VERİLERİ ---
 const techStack = [
@@ -181,7 +183,9 @@ const projectsData = [
 
 type Project = (typeof projectsData)[number];
 
-export default function Home() {
+export default function HomePage({ lang }: { lang: Lang }) {
+  const t = content[lang];
+  const projects = lang === "en" ? projectsData.map((p) => ({ ...p, ...projectsEn[p.id] })) : projectsData;
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
   useEffect(() => {
@@ -202,13 +206,14 @@ export default function Home() {
       {/* --- NAVBAR --- */}
       <nav className="fixed top-0 w-full px-4 py-5 md:p-6 flex justify-between items-center z-50 backdrop-blur-xl bg-slate-950/80 border-b border-white/10">
         <a href="#" className="text-xl md:text-3xl font-extrabold bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 bg-clip-text text-transparent tracking-tighter">
-          YUSUF<span className="text-white">.DEV</span>
+          YUSUF<span className="hidden sm:inline text-white">.DEV</span>
         </a>
-        <div className="flex gap-3 md:gap-6 text-sm md:text-base font-medium">
-          <a href="#about" className="hover:text-cyan-400 transition">Hakkımda</a>
-          <a href="#experience" className="hover:text-cyan-400 transition">Kariyer</a>
-          <a href="#projects" className="hover:text-cyan-400 transition">Projeler</a>
-          <a href="#contact" className="hover:text-cyan-400 transition">İletişim</a>
+        <div className="flex gap-2.5 sm:gap-3 md:gap-6 text-[13px] sm:text-sm md:text-base font-medium">
+          <a href="#about" className="hover:text-cyan-400 transition">{t.nav.about}</a>
+          <a href="#experience" className="hover:text-cyan-400 transition">{t.nav.career}</a>
+          <a href="#projects" className="hover:text-cyan-400 transition">{t.nav.projects}</a>
+          <a href="#contact" className="hover:text-cyan-400 transition">{t.nav.contact}</a>
+          <Link href={t.switchLang.href} hrefLang={t.switchLang.label.toLowerCase()} aria-label={t.switchLang.aria} className="text-cyan-400 hover:text-cyan-300 font-bold transition">{t.switchLang.label}</Link>
         </div>
       </nav>
 
@@ -239,40 +244,30 @@ export default function Home() {
             Yusuf İslam Aras
           </h1>
           <p className="text-slate-300 text-lg md:text-2xl max-w-3xl mx-auto mb-10 leading-relaxed font-light">
-            Sadece kod yazmıyorum; yüksek trafikli e-ticaret altyapılarından, kompleks SaaS platformlarına kadar <strong className="text-cyan-400 font-semibold">ölçeklenebilir mimariler</strong> inşa ediyorum.
+            {t.hero.text}
           </p>
           
           <div className="flex gap-6 justify-center flex-wrap mb-16">
             <a href="#projects" className="px-8 py-4 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 rounded-xl font-bold transition shadow-lg shadow-cyan-500/40 transform hover:-translate-y-1 text-lg">
-              Mimariyi İncele
+              {t.hero.cta}
             </a>
             <a 
-              href="/yusuf-islam-aras-cv.pdf?v=2026-11"
-              download="yusuf-islam-aras-cv.pdf"
+              href={`/${t.hero.cvFile}?v=2026-12`}
+              download={t.hero.cvFile}
               className="px-8 py-4 bg-slate-900 border-2 border-slate-700 hover:border-cyan-500 hover:text-cyan-400 hover:shadow-[0_0_20px_rgba(6,182,212,0.3)] rounded-xl font-bold transition transform hover:-translate-y-1 flex items-center gap-3 text-slate-300 text-lg"
             >
-              <FaDownload /> CV İndir
+              <FaDownload /> {t.hero.cv}
             </a>
           </div>
 
           {/* --- HIZLI İSTATİSTİKLER --- */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 border-t border-white/10 pt-8 max-w-3xl mx-auto">
-             <div className="text-center">
-                <h4 className="text-3xl font-bold text-cyan-400">114</h4>
-                <p className="text-slate-400 text-sm mt-1">Günlük CRM Kullanıcısı</p>
-             </div>
-             <div className="text-center">
-                <h4 className="text-3xl font-bold text-cyan-400">B2B/B2C</h4>
-                <p className="text-slate-400 text-sm mt-1">E-Ticaret Deneyimi</p>
-             </div>
-             <div className="text-center">
-                <h4 className="text-3xl font-bold text-cyan-400">Web + Mobil</h4>
-                <p className="text-slate-400 text-sm mt-1">Next.js & React Native</p>
-             </div>
-             <div className="text-center">
-                <h4 className="text-3xl font-bold text-cyan-400">Uçtan Uca</h4>
-                <p className="text-slate-400 text-sm mt-1">Sunucu & Veritabanı</p>
-             </div>
+             {t.stats.map((s) => (
+               <div key={s.label} className="text-center">
+                  <h4 className="text-3xl font-bold text-cyan-400">{s.value}</h4>
+                  <p className="text-slate-400 text-sm mt-1">{s.label}</p>
+               </div>
+             ))}
           </div>
         </motion.div>
       </section>
@@ -290,20 +285,14 @@ export default function Home() {
                 <div className="absolute -top-20 -right-20 w-64 h-64 bg-cyan-500/10 rounded-full blur-3xl"></div>
 
                 <h2 className="text-3xl md:text-4xl font-bold mb-8 flex items-center gap-3">
-                    <span className="text-cyan-400">Hakkımda</span> 
+                    <span className="text-cyan-400">{t.about.title}</span>
                 </h2>
                 <div className="text-slate-300 leading-relaxed space-y-6 text-lg md:text-xl font-light">
-                    <p>
-                        Merhaba, ben Yusuf. <strong className="text-white font-medium"> Bursa</strong> merkezli çalışan, dijital problemlere mühendislik vizyonuyla yaklaşan bir Full-Stack Geliştiriciyim. <strong className="text-white font-medium">Uludağ Üniversitesi Bilgisayar Programcılığı</strong> eğitimimin üzerine, sektörde sağlam ve sürdürülebilir kod mimarileri üretiyorum.
-                    </p>
-                    <p>
-<strong className="text-white font-medium">Tek İşim Gayrimenkul</strong> için sıfırdan geliştirdiğim CRM platformu bugün Türkiye genelinde <strong className="text-cyan-400 font-medium">114 emlak danışmanı</strong> tarafından her gün kullanılıyor; uçtan uca ürün geliştirme ve IT altyapısı yönetimi konusundaki en somut referansım.
-                    </p>
-                    <p>
-                        Kapsamlı <strong className="text-cyan-400 font-medium">E-Ticaret sistemlerinden</strong>, özel <strong className="text-cyan-400 font-medium">SaaS çözümlerine</strong> kadar geniş bir yelpazede görev aldım. Projelerde sadece arayüzü kodlamakla kalmıyor; <strong className="text-white">C#, ASP.NET Core, SQL</strong> üçgeninde veritabanı optimizasyonunu kurguluyor, <strong className="text-white">React ve Next.js</strong> ile kullanıcıya kusursuz bir deneyim sunuyorum. Sunucu yönetiminden canlıya almaya kadar sürecin her anında kontrol bende.
-                    </p>
+                    {t.about.paragraphs.map((text, index) => (
+                      <p key={index}>{text}</p>
+                    ))}
                     <div className="pt-6 flex items-center gap-3 text-base text-cyan-500 font-mono font-bold bg-cyan-950/30 w-fit max-w-full px-4 py-2 rounded-lg border border-cyan-500/20">
-                        <FaMapMarkerAlt className="text-xl"/> Bursa, Türkiye | Remote & Hibrit
+                        <FaMapMarkerAlt className="text-xl"/> {t.about.location}
                     </div>
                 </div>
             </motion.div>
@@ -312,7 +301,7 @@ export default function Home() {
 
       {/* --- DENEYİM VE EĞİTİM --- */}
       <section id="experience" className="py-24 container mx-auto px-4 max-w-5xl relative z-10 scroll-mt-20">
-        <h2 className="text-3xl md:text-4xl font-bold mb-16 text-center text-slate-200">Kariyer & Eğitim Rotası</h2>
+        <h2 className="text-3xl md:text-4xl font-bold mb-16 text-center text-slate-200">{t.career.title}</h2>
         <div className="relative border-l-2 border-slate-800 ml-4 md:ml-0 md:pl-10 space-y-16">
 
             {/* TEK İŞİM GAYRİMENKUL */}
@@ -321,14 +310,13 @@ export default function Home() {
                 <div className="bg-slate-900/60 p-8 rounded-2xl border border-white/5 hover:border-emerald-500/40 hover:bg-slate-900/80 transition-all duration-300 group">
                     <div className="flex flex-col md:flex-row justify-between mb-4">
                         <h3 className="text-2xl font-bold text-white flex items-center gap-3"><FaHome className="text-emerald-400"/> Tek İşim Gayrimenkul</h3>
-                        <span className="text-sm text-emerald-400 font-mono bg-emerald-900/30 border border-emerald-800/50 px-3 py-1 rounded mt-2 md:mt-0 h-max">2026 - Halen</span>
+                        <span className="text-sm text-emerald-400 font-mono bg-emerald-900/30 border border-emerald-800/50 px-3 py-1 rounded mt-2 md:mt-0 h-max">{t.career.tekisim.date}</span>
                     </div>
-                    <h4 className="text-xl text-emerald-100/70 mb-4 font-medium">Bilişim Uzmanı (IT & Yazılım Geliştirme)</h4>
+                    <h4 className="text-xl text-emerald-100/70 mb-4 font-medium">{t.career.tekisim.role}</h4>
                     <ul className="text-slate-400 list-none space-y-3 text-base md:text-lg">
-                        <li className="flex gap-2"><span className="text-emerald-500">▹</span> Türkiye genelinde 114 danışmanın her gün kullandığı gayrimenkul CRM&apos;ini tek geliştirici olarak sıfırdan geliştiriyorum: portföy, müşteri, fırsat (lead), takvim ve raporlama modülleri.</li>
-                        <li className="flex gap-2"><span className="text-emerald-500">▹</span> Müşteri taleplerini portföylerle otomatik eşleştiren modül ve Leaflet ile harita tabanlı Keşfet ekranı.</li>
-                        <li className="flex gap-2"><span className="text-emerald-500">▹</span> Supabase Auth, rol tabanlı yetkilendirme ve PostgreSQL Row Level Security ile veritabanı seviyesinde veri güvenliği.</li>
-                        <li className="flex gap-2"><span className="text-emerald-500">▹</span> Sahadaki danışmanlar için mobil öncelikli PWA, şirket web siteleri, sunucu/panel yönetimi ve React Native & Expo ile mobil uygulamalar.</li>
+                        {t.career.tekisim.items.map((item) => (
+                          <li key={item} className="flex gap-2"><span className="text-emerald-500">▹</span> {item}</li>
+                        ))}
                     </ul>
                     <div className="flex flex-wrap gap-2 text-xs font-bold mt-6">
                         {["Next.js 16", "React 19", "TypeScript", "Supabase", "Tailwind CSS", "Leaflet"].map((techItem) => (
@@ -346,11 +334,11 @@ export default function Home() {
                         <h3 className="text-2xl font-bold text-white flex items-center gap-3"><FaBuilding className="text-blue-400"/> AIF Bilişim ve Danışmanlık</h3>
                         <span className="text-sm text-blue-400 font-mono bg-blue-900/30 border border-blue-800/50 px-3 py-1 rounded mt-2 md:mt-0 h-max">2024 - 2026</span>
                     </div>
-                    <h4 className="text-xl text-blue-100/70 mb-4 font-medium">Full-Stack Yazılım Geliştirici</h4>
+                    <h4 className="text-xl text-blue-100/70 mb-4 font-medium">{t.career.aif.role}</h4>
                     <ul className="text-slate-400 list-none space-y-3 text-base md:text-lg">
-                        <li className="flex gap-2"><span className="text-blue-500">▹</span> B2B odaklı kurumsal projelerde C# / ASP.NET mimarisi ile güvenli sunucu tarafı kodlaması.</li>
-                        <li className="flex gap-2"><span className="text-blue-500">▹</span> React.js ile state yönetimi yapılarak asenkron çalışan dinamik müşteri arayüzlerinin oluşturulması.</li>
-                        <li className="flex gap-2"><span className="text-blue-500">▹</span> E-Ticaret ödeme sistemleri ve harici RESTful API entegrasyonlarının başarılı şekilde gerçekleştirilmesi.</li>
+                        {t.career.aif.items.map((item) => (
+                          <li key={item} className="flex gap-2"><span className="text-blue-500">▹</span> {item}</li>
+                        ))}
                     </ul>
                 </div>
             </div>
@@ -360,12 +348,12 @@ export default function Home() {
                  <div className="absolute -left-[9px] md:-left-[51px] top-0 w-8 h-8 bg-purple-500 rounded-full border-[6px] border-slate-950 shadow-[0_0_20px_rgba(168,85,247,0.8)]"></div>
                 <div className="bg-slate-900/60 p-8 rounded-2xl border border-white/5 hover:border-purple-500/40 hover:bg-slate-900/80 transition-all duration-300">
                     <div className="flex flex-col md:flex-row justify-between mb-4">
-                        <h3 className="text-2xl font-bold text-white flex items-center gap-3"><FaGraduationCap className="text-purple-400"/> Uludağ Üniversitesi</h3>
+                        <h3 className="text-2xl font-bold text-white flex items-center gap-3"><FaGraduationCap className="text-purple-400"/> {t.career.education.school}</h3>
                         <span className="text-sm text-purple-400 font-mono bg-purple-900/30 border border-purple-800/50 px-3 py-1 rounded mt-2 md:mt-0 h-max">2023 - 2025</span>
                     </div>
-                    <h4 className="text-xl text-purple-100/70 mb-4 font-medium">Bilgisayar Programcılığı</h4>
+                    <h4 className="text-xl text-purple-100/70 mb-4 font-medium">{t.career.education.degree}</h4>
                     <p className="text-slate-400 text-base md:text-lg leading-relaxed">
-                        Nesne Yönelimli Programlama (OOP), Algoritma Analizi ve Veritabanı Yönetimi üzerine kapsamlı eğitim. Teorik bilginin kurumsal düzeydeki projelere (SQL, C#, Web Mimarileri) pratik olarak entegre edilmesi süreci.
+                        {t.career.education.text}
                     </p>
                 </div>
             </div>
@@ -377,7 +365,7 @@ export default function Home() {
          <div className="absolute inset-0 bg-[linear-gradient(to_right,#4f4f4f2e_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f2e_1px,transparent_1px)] bg-[size:24px_24px] [mask-image:linear-gradient(180deg,white,rgba(255,255,255,0))] opacity-50"></div>
         <div className="container mx-auto px-4 text-center relative z-10">
           <h2 className="text-3xl md:text-4xl font-bold mb-16 text-center">
-              <span className="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">Teknoloji Cephaneliği</span>
+              <span className="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">{t.techTitle}</span>
           </h2>
           <div className="flex flex-wrap justify-center gap-4 md:gap-8 max-w-5xl mx-auto">
             {techStack.map(({ name, icon: Icon }) => (
@@ -392,17 +380,17 @@ export default function Home() {
       {/* --- PROJELER --- */}
       <section id="projects" className="py-32 container mx-auto px-4 relative z-10">
         <div className="text-center mb-20">
-            <h2 className="text-4xl md:text-5xl font-extrabold mb-4 text-white tracking-tight">Kritik Projeler</h2>
-            <p className="text-slate-400 text-lg max-w-2xl mx-auto">Basit web sitelerinden ziyade; veri güvenliği, yüksek trafik yönetimi ve algoritmik iş akışları gerektiren uygulamalar.</p>
+            <h2 className="text-4xl md:text-5xl font-extrabold mb-4 text-white tracking-tight">{t.projects.title}</h2>
+            <p className="text-slate-400 text-lg max-w-2xl mx-auto">{t.projects.intro}</p>
         </div>
         
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
-          {projectsData.map((project) => (
+          {projects.map((project) => (
             <motion.div
               key={project.id}
               role="button"
               tabIndex={0}
-              aria-label={`${project.title} detaylarını gör`}
+              aria-label={t.projects.detailsAria(project.title)}
               onClick={() => setSelectedProject(project)}
               onKeyDown={(e) => {
                 if (e.key === "Enter" || e.key === " ") {
@@ -416,7 +404,7 @@ export default function Home() {
               <div className="h-60 w-full overflow-hidden relative">
                  <div className={`absolute inset-0 ${project.overlayColor} group-hover:bg-transparent transition-all duration-500 z-10`}></div>
                  <div className="absolute inset-0 bg-slate-950/70 opacity-0 group-hover:opacity-100 transition-all duration-300 z-20 flex items-center justify-center gap-2 text-white font-bold tracking-wide">
-                    <FaSearch /> Detayları Gör
+                    <FaSearch /> {t.projects.details}
                  </div>
                  {project.portrait ? (
                    <>
@@ -473,7 +461,7 @@ export default function Home() {
             >
               <button
                 onClick={() => setSelectedProject(null)}
-                aria-label="Kapat"
+                aria-label={t.projects.close}
                 autoFocus
                 className="absolute top-4 right-4 z-30 w-10 h-10 rounded-full bg-slate-950/70 hover:bg-slate-950 border border-white/10 flex items-center justify-center text-white transition"
               >
@@ -502,7 +490,7 @@ export default function Home() {
                   {selectedProject.desc}
                 </p>
 
-                <h4 className="text-sm font-bold uppercase tracking-wider text-slate-500 mb-4">Öne Çıkan Özellikler</h4>
+                <h4 className="text-sm font-bold uppercase tracking-wider text-slate-500 mb-4">{t.projects.features}</h4>
                 <ul className="grid sm:grid-cols-2 gap-3 mb-8">
                   {selectedProject.features.map((feature, index) => (
                     <li key={index} className="flex items-start gap-3 text-slate-300 text-sm md:text-base">
@@ -528,14 +516,14 @@ export default function Home() {
                       rel="noopener noreferrer"
                       className={`px-6 py-3 rounded-xl font-bold transition flex items-center gap-2 text-white ${selectedProject.accentBg} hover:opacity-90 shadow-lg`}
                     >
-                      <FaExternalLinkAlt /> Canlı Siteyi Ziyaret Et
+                      <FaExternalLinkAlt /> {t.projects.visit}
                     </a>
                   )}
                   <button
                     onClick={() => setSelectedProject(null)}
                     className={`px-6 py-3 rounded-xl font-bold transition text-slate-300 border ${selectedProject.accentBorder} hover:bg-white/5`}
                   >
-                    Kapat
+                    {t.projects.close}
                   </button>
                 </div>
               </div>
@@ -545,16 +533,16 @@ export default function Home() {
       </AnimatePresence>
 
       {/* --- FOOTER --- */}
-      <footer id="contact" className="px-4 py-20border-t border-cyan-500/20 bg-slate-950 text-center relative z-10">
-        <h2 className="text-4xl font-extrabold mb-8 bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">Dijitalde Bir İz Bırakalım.</h2>
-        <p className="text-slate-400 mb-10 max-w-xl mx-auto text-lg">Yeni bir projeye mi ihtiyacın var? Fikirlerini güçlü, güvenli ve modern bir koda dönüştürmek için bana ulaşabilirsin.</p>
+      <footer id="contact" className="px-4 py-20 border-t border-cyan-500/20 bg-slate-950 text-center relative z-10">
+        <h2 className="text-4xl font-extrabold mb-8 bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">{t.contact.title}</h2>
+        <p className="text-slate-400 mb-10 max-w-xl mx-auto text-lg">{t.contact.text}</p>
         <div className="flex justify-center gap-10 text-4xl mb-12">
             <a href="https://github.com/YusufIslamAras" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="text-slate-500 hover:text-cyan-400 hover:scale-125 transition transform"><FaGithub /></a>
             <a href="https://www.linkedin.com/in/yusuf-islam-aras/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="text-slate-500 hover:text-cyan-400 hover:scale-125 transition transform"><FaLinkedin /></a>
-            <a href="mailto:yusufislamaras08@gmail.com" aria-label="E-posta gönder" className="text-slate-500 hover:text-cyan-400 hover:scale-125 transition transform"><FaEnvelope /></a>
+            <a href="mailto:yusufislamaras08@gmail.com" aria-label={t.contact.emailAria} className="text-slate-500 hover:text-cyan-400 hover:scale-125 transition transform"><FaEnvelope /></a>
         </div>
         <a href="mailto:yusufislamaras08@gmail.com" className="inline-block mb-10 font-mono text-cyan-400 hover:text-cyan-300 transition break-all">yusufislamaras08@gmail.com</a>
-        <p className="text-slate-600 font-medium">© {new Date().getFullYear()} Yusuf İslam Aras. Kodlandı & <span className="text-cyan-500">Next.js</span> ile ayağa kaldırıldı.</p>
+        <p className="text-slate-600 font-medium">© {new Date().getFullYear()} Yusuf İslam Aras. {t.contact.credit}</p>
       </footer>
     </main>
   );
