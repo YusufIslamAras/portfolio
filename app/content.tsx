@@ -205,14 +205,4 @@ export const projectsEn: Record<number, { title: string; desc: string; features:
       "Graphic design and web development combined",
     ],
   },
-  6: {
-    title: "Interactive Concept Designs",
-    desc: "Highly animated, fluid UI/UX concepts and niche web experiences made for special occasions and people (e.g. a birthday newspaper).",
-    features: [
-      "Personalized, highly animated experiences",
-      "Fluid transitions with Framer Motion",
-      "Niche single-page web experiences",
-      "Fast publishing on GitHub Pages",
-    ],
-  },
 };

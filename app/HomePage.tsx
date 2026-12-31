@@ -157,27 +157,6 @@ const projectsData = [
     accentText: "text-rose-400",
     accentBg: "bg-rose-500",
     accentBorder: "border-rose-500/40"
-  },
-  {
-    id: 6,
-    title: "İnteraktif Konsept Tasarımlar",
-    desc: "Özel günlere ve kişilere yönelik (örn: elif-dogumgunu-gazete), yüksek animasyonlu, akıcı UI/UX konsept çalışmaları ve niş web deneyimleri.",
-    tech: ["React", "Framer Motion", "GitHub Pages"],
-    img: "/konsept.webp",
-    link: undefined,
-    features: [
-      "Kişiye özel, yüksek animasyonlu deneyimler",
-      "Framer Motion ile akıcı geçişler",
-      "Niş, tek-sayfa web deneyimleri",
-      "GitHub Pages üzerinde hızlı yayınlama"
-    ],
-    overlayColor: "bg-purple-500/10",
-    hoverBorder: "hover:border-purple-500",
-    shadow: "hover:shadow-[0_0_30px_rgba(168,85,247,0.3)]",
-    titleHover: "group-hover:text-purple-400",
-    accentText: "text-purple-400",
-    accentBg: "bg-purple-500",
-    accentBorder: "border-purple-500/40"
   }
 ];
 
